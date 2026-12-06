@@ -1,0 +1,3 @@
+# v2.0.0 candidate verification
+
+Python compilation: PASS. Network-free unit tests (3 cases): PASS. Tests cover allowed paths and rejection of malformed/host-injection paths; concurrent same-path requests and cache expiry; rejection of redirects, failed responses, invalid JSON, non-object and oversized payloads; unload cache clearing. The test client is mocked and does not contact ESPN or instantiate HA. Home Assistant package is not installed in the local development runtime, so actual manifest validation, config flow, response action, integration lifecycle, permissions and Marketplace update must be verified. HACS/hassfest workflows are configured but results not assumed. No changes to live HA.

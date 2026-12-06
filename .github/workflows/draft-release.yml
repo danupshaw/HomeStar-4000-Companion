@@ -1,0 +1,46 @@
+name: Draft verified release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version without v prefix (must match source)
+        required: true
+        default: '2.0.0'
+      confirmation:
+        description: Type VERIFIED after live install, security, license and CI checks pass
+        required: true
+permissions:
+  contents: read
+jobs:
+  draft:
+    if: inputs.confirmation == 'VERIFIED' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify release metadata and approved license
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, re
+          v=os.environ['VERSION']
+          assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',v), 'Invalid version'
+          assert pathlib.Path('LICENSE').is_file(), 'Approve and add the final LICENSE first'
+          manifest=pathlib.Path('custom_components/homestar_companion/manifest.json')
+          if manifest.exists():
+              assert json.loads(manifest.read_text())['version']==v
+          else:
+              assert f'v{v} ' in pathlib.Path('homestar-4000.js').read_text().splitlines()[0]
+          PY
+      - name: Create draft release (never publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          if test -f homestar-4000.js; then
+            gh release create "v$VERSION" homestar-4000.js --draft --target "$GITHUB_SHA" --title "HomeStar $VERSION" --notes-file CHANGELOG.md
+          else
+            gh release create "v$VERSION" --draft --target "$GITHUB_SHA" --title "HomeStar Companion $VERSION" --notes-file CHANGELOG.md
+          fi

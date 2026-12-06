@@ -1,0 +1,11 @@
+espn_request:
+  name: Request ESPN sports data
+  description: Retrieve a supported ESPN team directory, team detail, or schedule through the restricted relay.
+  fields:
+    path:
+      name: ESPN path
+      description: Relative allowlisted league/team/schedule endpoint.
+      required: true
+      example: football/nfl/teams/1/schedule
+      selector:
+        text:
