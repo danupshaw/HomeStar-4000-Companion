@@ -19,7 +19,7 @@ install_assets:
   fields:
     accept_personal_use:
       name: Confirm personal use
-      description: I reviewed the upstream terms and am installing for my personal, non-public use.
+      description: I reviewed the upstream terms, agree to private personal use only, and agree not to redistribute or incorporate these assets into anything released publicly.
       required: true
       selector:
         boolean:
