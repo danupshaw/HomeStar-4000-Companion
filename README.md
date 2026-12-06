@@ -1,10 +1,12 @@
 # HomeStar Companion
 
+**Your home information channel.** Created by [Dan Upshaw](https://github.com/danupshaw), developed with OpenAI ChatGPT. [Credits](CREDITS.md).
+
 <img src="custom_components/homestar_companion/brand/icon.png" width="120" alt="The Home Channel">
 
 An optional backend integration for [HomeStar 4000+](https://github.com/danupshaw/HomeStar-4000). It provides a restricted ESPN relay and a bounded shared in-memory cache, eliminating browser CORS problems where HA can reach ESPN. HomeStar itself remains fully optional and separate; no external server, Docker, API key or subscription is required.
 
-> **v2.0.0 release candidate.** Network-free relay tests pass. Real Home Assistant lifecycle, install/update and live ESPN access need verification before a stable release. This repository is not in the default Marketplace catalog.
+> **v1.9.0 testing candidate.** Network-free relay tests pass. Real Home Assistant lifecycle, install/update and live ESPN access need verification before a stable release. This repository is not in the default Marketplace catalog.
 
 [![Open in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=danupshaw&repository=HomeStar-4000-Companion&category=integration)
 
@@ -40,4 +42,4 @@ Only fixed HTTPS ESPN GET endpoints are supported (allowlisted leagues, director
 
 ## Development
 
-`python -m unittest discover -s tests -v` tests path validation, response bounds, caching and coalescing without external requests. Home Assistant integration tests and live install acceptance remain required. See [CHANGELOG.md](CHANGELOG.md), [SECURITY.md](SECURITY.md) and [ROADMAP.md](ROADMAP.md). The proposed MIT source license requires owner approval; [proposed text](docs/PROPOSED-LICENSE.txt). Artwork and third-party marks are excluded. This is an independent community project, not affiliated with ESPN or Home Assistant.
+`python -m unittest discover -s tests -v` tests path validation, response bounds, caching and coalescing without external requests. Home Assistant integration tests and live install acceptance remain required. See [CHANGELOG.md](CHANGELOG.md), [SECURITY.md](SECURITY.md) and [ROADMAP.md](ROADMAP.md). Original software is licensed under [MIT](LICENSE), copyright © 2026 Dan Upshaw. See [Credits](CREDITS.md) and [third-party notices](THIRD-PARTY-NOTICES.md). Artwork and third-party marks are excluded. This is an independent community project, not affiliated with ESPN or Home Assistant.
