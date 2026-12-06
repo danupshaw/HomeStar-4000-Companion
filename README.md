@@ -18,6 +18,10 @@ An optional backend integration for [HomeStar 4000+](https://github.com/danupsha
 
 For a manual test install, copy the `custom_components/homestar_companion` folder into HA's `config/custom_components/`, restart HA and add the integration through the UI. No additional dependencies are installed beyond HA's libraries.
 
+## Optional authentic WeatherStar assets
+
+From HomeStar Settings → Optional WeatherStar assets, an HA administrator may check local assets and explicitly opt in to download missing files for private, personal use after reviewing [TWC Classics terms](https://twcclassics.com/downloads.html) and [WS4KP source/credits](https://github.com/netbymatt/ws4kp). Nothing downloads automatically during integration setup. The installer retrieves only pinned upstream GIF/WOFF files, checks each digest, rejects redirects, and preserves existing assets. It is separate from the public software package; no third-party fonts or GIFs are bundled. `asset_status` and `install_assets` are administrator-only response actions; the latter requires `accept_personal_use: true` and an authenticated user. The three compatible WOFF families, 23 weather GIFs and five moon GIFs are stored in HA’s `www/homestar-fonts` and `www/homestar-weather` folders. These folders are served via `/local/`, so do not expose personal-use assets publicly. Refresh the browser to load them. Partial failures can be retried safely. The installer is candidate code and still requires live HA testing and asset-rights review.
+
 ## Verify
 
 Developer Tools → Actions, YAML mode:

@@ -9,3 +9,17 @@ espn_request:
       example: football/nfl/teams/1/schedule
       selector:
         text:
+
+asset_status:
+  name: Check optional WeatherStar assets
+  description: Report local asset availability without downloading anything.
+install_assets:
+  name: Install optional WeatherStar assets
+  description: Download missing pinned files directly from WeatherStar 4000+ for personal use. Existing files are preserved.
+  fields:
+    accept_personal_use:
+      name: Confirm personal use
+      description: I reviewed the upstream terms and am installing for my personal, non-public use.
+      required: true
+      selector:
+        boolean:
