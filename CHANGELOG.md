@@ -1,6 +1,8 @@
 # Changelog
 
-## 2.0.0 — initial release candidate
+## 1.9.0 — testing candidate (stable v2.0.0 deferred)
+
+- Approved MIT source license (Dan Upshaw), project credits, third-party notices and explicit nonredistribution consent.
 
 - Optional administrator-only asset status and personal-use download actions; pinned upstream digest checks and no overwrites.
 - Native config flow and ESPN connectivity check.
