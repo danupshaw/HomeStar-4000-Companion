@@ -10,6 +10,8 @@ An optional backend integration for [HomeStar 4000+](https://github.com/danupsha
 
 [![Open in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=danupshaw&repository=HomeStar-4000-Companion&category=integration)
 
+> ⚠️ **Important:** This is an independently maintained community project provided without warranty or guaranteed support. Install and use it at your own risk. Please review the Disclaimer, Warranty, and Support section before proceeding.
+
 ## Install (HA 2026.11 or later)
 
 1. Open the Marketplace link, or Settings → Marketplace → Add from link and enter `https://github.com/danupshaw/HomeStar-4000-Companion`; choose Integration if prompted. Until a stable release exists, use only a backed-up test installation.
@@ -42,4 +44,45 @@ Only fixed HTTPS ESPN GET endpoints are supported (allowlisted leagues, director
 
 ## Development
 
-`python -m unittest discover -s tests -v` tests path validation, response bounds, caching and coalescing without external requests. Home Assistant integration tests and live install acceptance remain required. See [CHANGELOG.md](CHANGELOG.md), [SECURITY.md](SECURITY.md) and [ROADMAP.md](ROADMAP.md). Original software is licensed under [MIT](LICENSE), copyright © 2026 Dan Upshaw. See [Credits](CREDITS.md) and [third-party notices](THIRD-PARTY-NOTICES.md). Artwork and third-party marks are excluded. This is an independent community project, not affiliated with ESPN or Home Assistant.
+`python -m unittest discover -s tests -v` tests path validation, response bounds, caching and coalescing without external requests. Home Assistant integration tests and live install acceptance remain required. See [CHANGELOG.md](CHANGELOG.md), [SECURITY.md](SECURITY.md) and [ROADMAP.md](ROADMAP.md).
+
+## ⚠️ Disclaimer, Warranty, and Support
+
+This project is independently developed and maintained on a voluntary basis. It is made available to the community in the hope that others will find it useful.
+
+### No Warranty
+
+This software is provided **"as is" and "as available," without warranty of any kind, either express or implied.** No guarantees are made regarding its functionality, reliability, stability, security, compatibility, performance, or continued development.
+
+Installation and use of this software are entirely at your own risk.
+
+### User Responsibility
+
+By choosing to install or use this software, you assume responsibility for maintaining, troubleshooting, and recovering your own Home Assistant installation.
+
+Users are strongly encouraged to maintain current backups before installing, updating, or modifying this software.
+
+To the fullest extent permitted by applicable law, the developer assumes no responsibility or liability for data loss, system instability, configuration changes, service interruptions, incompatibilities, or other damages resulting from the installation, use, update, or removal of this software.
+
+### Support and Bug Reporting
+
+Bug reports, feature requests, constructive feedback, and community contributions are welcomed and encouraged. Please submit these through the repository's GitHub Issues section.
+
+While I genuinely want to help users resolve problems and improve the software, my availability to provide support is limited by my professional and personal commitments.
+
+Support is provided on a voluntary, best-effort basis. No guarantee is made regarding:
+
+- Responses to reported issues or support requests.
+- Timelines for investigating or resolving problems.
+- Availability of bug fixes or software updates.
+- Compatibility with future Home Assistant releases.
+- Continued maintenance or development.
+- The ability to repair or restore affected Home Assistant installations.
+
+Users should be prepared to independently troubleshoot and resolve problems that may arise.
+
+I appreciate your understanding, patience, and willingness to contribute to making this project better for everyone.
+
+— Dan Upshaw
+
+Original software is licensed under [MIT](LICENSE), copyright © 2026 Dan Upshaw. See [Credits](CREDITS.md) and [third-party notices](THIRD-PARTY-NOTICES.md). Artwork and third-party marks are excluded. This is an independent community project, not affiliated with ESPN or Home Assistant.
