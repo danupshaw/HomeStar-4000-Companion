@@ -1,5 +1,9 @@
 name: Marketplace validation
-on: [push, pull_request, workflow_dispatch]
+on:
+  workflow_dispatch:
+concurrency:
+  group: validation-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
