@@ -46,6 +46,10 @@ Only fixed HTTPS ESPN GET endpoints are supported (allowlisted leagues, director
 
 `python -m unittest discover -s tests -v` tests path validation, response bounds, caching and coalescing without external requests. Home Assistant integration tests and live install acceptance remain required. See [CHANGELOG.md](CHANGELOG.md), [SECURITY.md](SECURITY.md) and [ROADMAP.md](ROADMAP.md).
 
+## Marketplace update notes
+
+For a Marketplace update, open **Settings → Updates** in Home Assistant and select the pending update. The release summary gives the new version, what changed, and any steps you need to take. Each future Marketplace release will include the same versioned summary in this README.
+
 ## ⚠️ Disclaimer, Warranty, and Support
 
 This project is independently developed and maintained on a voluntary basis. It is made available to the community in the hope that others will find it useful.
