@@ -1,6 +1,14 @@
 # Changelog
 
-## 1.9.0 — testing candidate (stable v2.0.0 deferred)
+## Version 2.0.0
+
+- Provides the optional cached ESPN relay for HomeStar, with restricted endpoints and shared requests.
+- Adds administrator-only asset checks and explicitly consented private-use downloads; existing files are preserved and no third-party asset files are included.
+- Installs and configures through Home Assistant without YAML. Existing HomeStar settings and fallback sources remain supported.
+
+Back up Home Assistant before upgrading. Restart if prompted. This numbered release is initially a prerelease while the in-place upgrade is verified.
+
+## 1.9.0 — testing candidate
 
 - Approved MIT source license (Dan Upshaw), project credits, third-party notices and explicit nonredistribution consent.
 

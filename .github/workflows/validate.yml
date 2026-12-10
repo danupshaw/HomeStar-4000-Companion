@@ -1,6 +1,7 @@
 name: Marketplace validation
 on:
   workflow_dispatch:
+  workflow_call:
 concurrency:
   group: validation-${{ github.ref }}
   cancel-in-progress: true

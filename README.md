@@ -6,7 +6,15 @@
 
 An optional backend integration for [HomeStar 4000+](https://github.com/danupshaw/HomeStar-4000). It provides a restricted ESPN relay and a bounded shared in-memory cache, eliminating browser CORS problems where HA can reach ESPN. HomeStar itself remains fully optional and separate; no external server, Docker, API key or subscription is required.
 
-> **v1.9.0 testing candidate.** Network-free relay tests pass. Real Home Assistant lifecycle, install/update and live ESPN access need verification before a stable release. This repository is not in the default Marketplace catalog.
+> **v2.0.0 numbered release — upgrade verification pending.** This independent community project is distributed by repository link and is not in the default Marketplace catalog. Non-administrator compatibility and fresh optional asset acquisition remain unverified.
+
+## Version 2.0.0
+
+- Provides the optional cached ESPN relay for HomeStar, with restricted endpoints and shared requests.
+- Adds administrator-only asset checks and explicitly consented private-use downloads; existing files are preserved and no third-party asset files are included.
+- Installs and configures through Home Assistant without YAML. Existing HomeStar settings and fallback sources remain supported.
+
+Back up Home Assistant before upgrading. Restart if prompted. This numbered release is initially a prerelease while the in-place upgrade is verified.
 
 [![Open in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=danupshaw&repository=HomeStar-4000-Companion&category=integration)
 
