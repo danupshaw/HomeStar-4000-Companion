@@ -8,3 +8,7 @@ Additional network-free asset tests (3): PASS; consent, existing-file/alias pres
 
 - Corrected candidate validation run 48600358024 passed HACS, hassfest and backend tests. Live candidate setup and ESPN response passed. Version-only application change; no data migration.
 - Owner requested Marketplace upgrade; numbered prerelease will be published only after a fresh validation of this commit. Stable promotion requires live numbered update and preference preservation verification. Non-admin testing deferred; fresh missing-file download unverified; asset permission uncertainty disclosed; history review targeted, not exhaustive. No default catalog submission.
+
+## v2.1.0
+
+Version-only bump, no backend or asset changes. Existing 2.0.0 stable promotion succeeded. Fresh HACS, hassfest, unit and compilation validation required before automated publication. Live numbered upgrade remains pending.

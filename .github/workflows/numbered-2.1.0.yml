@@ -1,0 +1,39 @@
+name: Verify and publish 2.1.0
+on:
+  push:
+    branches: [main]
+    paths: ['release-requests/2.1.0.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: numbered-release-2.1.0
+  cancel-in-progress: false
+jobs:
+  validate:
+    uses: ./.github/workflows/validate.yml
+  publish:
+    needs: validate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify version and license
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          assert json.loads(pathlib.Path('release-requests/2.1.0.json').read_text()) == {'version':'2.1.0','prerelease':False}
+          assert pathlib.Path('LICENSE').is_file()
+          assert json.loads(pathlib.Path('custom_components/homestar_companion/manifest.json').read_text())['version']=='2.1.0'
+          PY
+      - name: Publish regular numbered release after validation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v2.1.0 >/dev/null 2>&1; then
+            echo 'Release already exists; refusing to overwrite.'
+            exit 1
+          fi
+          gh release create v2.1.0 --latest --target "$GITHUB_SHA" --title "HomeStar Companion 2.1.0" --notes-file RELEASE-NOTES.md
