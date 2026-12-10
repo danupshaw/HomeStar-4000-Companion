@@ -31,7 +31,8 @@ class Tests(unittest.IsolatedAsyncioTestCase):
         s=Session();r=relay.ESPNRelay(s);path='football/nfl/teams/1/schedule'
         self.assertEqual(await asyncio.gather(*[r.get(path) for _ in range(8)]),[{'events':[]}]*8)
         await r.get(path);self.assertEqual(len(s.calls),1);self.assertFalse(s.calls[0][1]['allow_redirects']);self.assertEqual(s.calls[0][0],relay.BASE+path)
-        r.cache[path]=(0,{});await r.get(path);self.assertEqual(len(s.calls),2)
+        # Expire relative to the monotonic clock; its epoch is arbitrary.
+        r.cache[path]=(relay.time.monotonic()-relay.TTL-1,{});await r.get(path);self.assertEqual(len(s.calls),2)
         await r.close();self.assertFalse(r.cache)
         with self.assertRaises(relay.RelayError):await r.get(path)
     async def test_invalid_responses(self):
