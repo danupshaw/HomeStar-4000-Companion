@@ -8,6 +8,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .relay import ESPNRelay, RelayError
 from . import assets
+from .timer_runtime import TimerRuntime
 from homeassistant.helpers.service import async_register_admin_service
 
 DOMAIN = 'homestar_companion'
@@ -16,6 +17,13 @@ SERVICE = 'espn_request'
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     relay = ESPNRelay(async_get_clientsession(hass))
     entry.runtime_data = relay
+    runtime = TimerRuntime(hass)
+    try:
+        await runtime.async_start()
+    except Exception:
+        await relay.close()
+        raise
+    relay.timer_runtime = runtime
     asset_lock = asyncio.Lock()
     asset_jobs = set()
 
@@ -39,6 +47,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     async_register_admin_service(hass, DOMAIN, 'asset_status', asset_status, schema=vol.Schema({}), supports_response=SupportsResponse.ONLY)
     async_register_admin_service(hass, DOMAIN, 'install_assets', asset_install, schema=vol.Schema({vol.Required('accept_personal_use'): vol.In([True])}), supports_response=SupportsResponse.ONLY)
 
+    async def timer_diagnostics(call: ServiceCall):
+        return runtime.diagnostics()
+
+    async_register_admin_service(hass, DOMAIN, 'timer_diagnostics', timer_diagnostics,
+        schema=vol.Schema({}), supports_response=SupportsResponse.ONLY)
+
     async def request(call: ServiceCall):
         try:
             data = await relay.get(call.data['path'])
@@ -54,6 +68,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.services.async_remove(DOMAIN, SERVICE)
     hass.services.async_remove(DOMAIN, 'asset_status')
     hass.services.async_remove(DOMAIN, 'install_assets')
+    hass.services.async_remove(DOMAIN, 'timer_diagnostics')
+    await entry.runtime_data.timer_runtime.async_stop()
     jobs = list(entry.runtime_data.asset_jobs)
     for job in jobs:
         job.cancel()

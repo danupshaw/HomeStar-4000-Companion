@@ -23,3 +23,7 @@ install_assets:
       required: true
       selector:
         boolean:
+
+timer_diagnostics:
+  name: Inspect timer registry
+  description: Administrator-only local timer diagnostics. Does not send commands to Alexa.
