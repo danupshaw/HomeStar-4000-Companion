@@ -1,0 +1,15 @@
+name: Timer engine 3.0.0 focused checkpoint
+on:
+  push:
+    branches: ['development/3.0.0']
+    paths: ['development-checkpoints/identity-timer-foundation.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run synthetic regression tests
+        run: python -m unittest discover -s tests -p 'test_timer_engine.py' -v
