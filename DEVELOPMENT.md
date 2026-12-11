@@ -5,3 +5,5 @@
 - Cancel superseded validation runs for the same ref; consolidate commits and validation where practical.
 - Do not create recurring testing/notification automations without owner approval. Warn Dan Upshaw before initiating batches of remote checks that may send multiple GitHub emails. Do not suppress failure results or modify personal notification settings.
 - Preserve existing installation and release mechanisms. Manual testing may still be required; unfinished work may remain untested without generating recurring emails.
+
+Run `python tests/test_timer_engine.py` for focused pure engine tests. Physical Alexa controls are unverified.

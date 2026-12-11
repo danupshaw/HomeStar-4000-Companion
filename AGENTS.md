@@ -11,3 +11,11 @@ Apply this checklist to every update distributed to users, including hotfixes. R
 ## Marketplace update notes
 
 For every Marketplace release, including hotfixes, put a short, user-facing summary in the GitHub Release body and the same text near the top of the README in the tagged commit. Include the release number and concrete changes. Lead with any required user action or breaking change. Before installing on the upgrade test instance, open **Settings → Updates**, select the pending project update, and verify that its dialog displays the expected version and summary. Record the result with the other release checks. If the dialog cannot be inspected, record that verification as pending.
+
+## Permanent architecture standard
+
+Discover dynamically. Identify persistently. Configure individually. Never hardcode the user's installation.
+
+HomeStar should independently know when a timer is expected to finish, reconcile that information with Alexa, and never confuse a stale sensor, a submitted command or a delayed notification with a confirmed physical device action.
+
+No physical command testing without owner coordination. Regular numbered owner releases only after intentional validation; no catalog submission or promotion without approval. Keep dashboard and Companion versioning independent.
